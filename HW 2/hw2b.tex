@@ -1,0 +1,184 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\geometry{letterpaper, margin=1in}
+\usepackage{graphicx} 
+\usepackage{multicol}
+\usepackage{parskip}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue, urlcolor=blue}
+\usepackage{booktabs}
+\usepackage{array} 
+\usepackage{paralist} 
+\usepackage{verbatim}
+\usepackage{sectsty}
+\usepackage[shortlabels]{enumitem}
+\usepackage[hang,flushmargin]{footmisc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{empheq}
+\usepackage{xcolor}
+\usepackage{bbm}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{tikz-cd}
+\usepackage{circuitikz}
+\usepackage{multirow}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{intersections, decorations.markings}
+\tikzset{
+    marking along/.style n args={2}{
+        decoration={
+                markings, 
+                mark=at position #1 with {\arrow{#2}}
+        },
+        postaction={decorate}
+        },
+    marking along/.default={0.5}{>}
+    wavy/.style={
+        decorate,decoration={coil,aspect=0}
+     },
+    two marks/.style n args={1}{
+        decoration={
+            markings,
+            mark=at position 0.25 with {\arrow{#1}},
+            mark=at position 0.75 with {\arrow{#1}}
+         },
+         postaction={decorate}
+    }
+    two marks/.default={>}
+}
+
+\colorlet{mygreen}{green!50!teal}
+\colorlet{darkblue}{blue!60!black}
+
+\newcommand{\ans}[1]{\boxed{\text{#1}}}
+\newcommand{\vecs}[1]{\langle #1\rangle}
+\renewcommand{\hat}[1]{\widehat{#1}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+
+\newcommand{\ind}{\mathbbm{1}}
+\newcommand{\qed}{\quad \blacksquare}
+
+\newcommand{\brak}[1]{\left\langle #1 \right\rangle}
+\newcommand{\bra}[1]{\left\langle #1 \right\vert}
+\newcommand{\ket}[1]{\left\vert #1 \right\rangle}
+
+\newcommand{\abs}[1]{\left\vert #1 \right\vert}
+\newcommand{\mfX}{\mathfrak{X}}
+\newcommand{\ep}{\varepsilon}
+
+\newcommand{\Ec}{\mathcal{E}}
+\newcommand{\Nc}{\mathcal{N}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\Cc}{\mathcal{C}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\X}{\chi}
+\renewcommand{\L}{\mathcal{L}}
+
+\newcommand{\sub}{\subseteq}
+\newcommand{\st}{\text{ s.t. }}
+\newcommand{\card}{\text{card }}
+\renewcommand{\div}{\vspace*{10pt}\hrule\vspace*{10pt}}
+\newcommand{\surj}{\twoheadrightarrow}
+\newcommand{\inj}{\hookrightarrow}
+\newcommand{\biject}{\hookrightarrow \hspace{-8pt} \rightarrow}
+\renewcommand{\bar}[1]{\overline{#1}}
+\newcommand{\overcirc}[1]{\overset{\circ}{#1}}
+\newcommand{\diam}{\text{diam }}
+\newcommand{\iid}{\overset{	ext{iid}}{\sim}}
+
+\renewcommand{\Re}{\text{Re}\,}
+\renewcommand{\Im}{\text{Im}\,}
+\newcommand{\Var}{\text{Var}\,}
+\newcommand{\Cov}{\text{Cov}\,}
+
+\DeclareMathOperator*{\argmax}{\arg\max}
+\DeclareMathOperator*{\argmin}{\arg\min}
+
+\newcommand{\sign}{\text{sign}\,}
+
+\newcommand*{\tbf}[1]{\ifmmode\mathbf{#1}\else\textbf{#1}\fi}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable, skins}
+\tcbset{enhanced}
+\newenvironment*{tbox}[2][gray]{
+    \begin{tcolorbox}[
+        parbox=false,
+        colback=#1!5!white,
+        colframe=#1!75!black,
+        breakable,
+        title={#2}
+    ]}
+    {\end{tcolorbox}}
+
+\newenvironment*{exercise}[1][red]{
+    \begin{tcolorbox}[
+        parbox=false,
+        colback=#1!5!white,
+        colframe=#1!75!black,
+        breakable
+    ]}
+    {\end{tcolorbox}}
+
+\newenvironment*{proof}[1][blue]{
+\begin{tcolorbox}[
+    parbox=false,
+    colback=#1!5!white,
+    colframe=#1!75!black,
+    breakable
+]}
+{\end{tcolorbox}}
+\newenvironment*{proposition}[1][gray]{
+    \begin{tcolorbox}[
+        parbox=false,
+        colback=#1!5!white,
+        colframe=#1!75!black,
+        breakable
+    ]}
+    {\end{tcolorbox}}
+
+
+\begin{document}
+\begin{multicols}{2}
+    \begin{flushleft}
+        \parbox{0.5\textwidth}{\Large ENGN 2709: Homework 2 Part 2 }
+    \end{flushleft}
+    \begin{flushright}
+        \tbf{Milan Capoor}\\
+        4 March 2026
+    \end{flushright}
+\end{multicols}
+\div
+
+\tbf{Introduction:} According to a 2024 report by McKinsey, growing demand for data centers -- largely driven by the AI boom -- could lead to a radical restructuring in U.S. aggregate electricity generation, consuming as much as 12\% of total U.S. power demand by 2030. \footnote{Green et al. (2024) ``How data centers and the energy sector can sate AI's hunger for power,'' \emph{McKinsey \& Company}. \href{https://www.mckinsey.com/industries/private-capital/our-insights/how-data-centers-and-the-energy-sector-can-sate-ais-hunger-for-power}{https://www.mckinsey.com/industries/private-capital/our-insights/how-data-centers-and-the-energy-sector-can-sate-ais-hunger-for-power}}. However, some estimates suggest that supplying the 50 GW+ required will require an infrastructure investment of more than \$500 billion. The central question then becomes: who should be responsible for paying for this new electricity generation infrastructure? 
+
+To protect consumers under the local monopoly system of the U.S. power sector, many states require local utilities to provide service at fair rates to all customers within their service region. When faces with new large loads like the new data centers seeking to come online, however, this means that utilities are responsible for building generation and transmission capacity -- sometimes on the order of gigawatts. 
+
+In their 2025 report, ``Extracting Profits from the Public: How Utility
+Ratepayers Are Paying for Big Tech's Power,''\footnote{Martin, Eliza \& Peskoe, Ari. (March 2025) ``Extracting Profits from the Public: How Utility Ratepayers Are Paying for Big Tech's Power,'' \emph{Harvard Law School}.} Martin and Peskoe argue that current regulatory and market structures are not well suited to meet this demand without unfairly passing costs to residential and small-business ratepayers. They argue for 1) more robust guidelines for reviewing utility-large load contracts, 2) disallowing individualized special contracts, 3) allowing retail energy competition and energy parks, 4) new reporting rules and more frequent demand forecasting, and 5) requiring large loads to be curtailable as a condition of service. This document focuses specifically on the question of specialized contracts. 
+
+\tbf{Background:} In this context, ``Specialized contracts'' refer to individualized agreements between utilities and certain large loads (like data centers). These contracts allow large loads to bypass the lengthier, more standard, rate case decisions which allocate a single uniform cost across an entire class of ratepayers. These contracts allow utilities to offer incentives to attract energy-intensive customers with fewer requirements for public disclosure and comment. Martin and Peskoe argue that these special contracts violate standard rate fairness and cost causation standards and could indirectly burden other ratepayers by offering excessive discounts to large loads.\footnote{Martin and Peskoe, 6.} They place special contracts with data centers in a class of problems related to regulating monopolist utilities, citing the ``opaque nature of the proceedings, the complexity and subjectivity of assessing the utility's costs of serving an a single consumer, and political pressure on PUCs to approve contracts.''\footnote{Martin and Peskoe, 14.} 
+
+Their specific recommendation is that regulators should require utilities to serve data centers through standard-term tariffs and conditions which apply to all future data-center customers. They emphasize the importance of a transparent, ``holistic and uniform'' approach. 
+
+\tbf{Interaction with existing regulatory frameworks:}
+
+In his 2025 letter to FERC offering recommendations for reforms regarding large loads, Secretary Wright cites FERC's requirement to ``ensure that wholesale rates are just and reasonable and not unduly discriminatory or preferential'' \footnote{Wright, Chris (October 2025). ``Ensuring the Timely and Orderly Interconnection of Large Loads: Advance Notice of Proposed Rulemaking.'' \emph{Department of Energy}. p. 9.}. Proponents of special contracts (data centers and utilities) are likely to argue that singling out data centers for further regulation would be discriminatory. Opponents, meanwhile, would argue that Special Contracts are unduly preferential to large loads. They also cite the creation of new ratepayer classes for large loads depending on a high threshold value -- such as Indiana Michigan Power's new tariff requiring loads to commit to paying 90\% of costs for new generation and transmission capacity which applies to \emph{all} new customers that demand $>150$ MW\footnote{Martin and Peskoe, 25.} -- as specifically designed to avoid charges of discrimination. This thresholding proposal is also consistent with Sec. Wright's second principle reform, singling out all loads greater than 20 MW (though the threshold in the Indiana Michigan Power case is high enough to only apply to data centers in practice). In his fourth proposal, Sec. Wright argues that ``like generating facilities, load and hybrid facilities should be subject to standardized study deposits, readiness requirements, and withdrawal penalties'' \footnote{Wright, 11.}, suggesting a preference for standardized, uniform approaches to regulating large loads.
+
+However, FERC itself has demonstrated a hesitance to approve new ratepayer classes for energy-intensive operations. In August 2024, FERC rejected a proposal from a utility to create a special class for new crypto operations (like data centers, a rapidly growing form of large load), citing ``insufficient evidence'' that the loads in question ``pose a greater stranded asset risk than other loads of similar size.''\footnote{\emph{Basin Electric Power Cooperative,} 188 FERC \P 61,132 (Aug. 20, 2024). P. 97} Utilities and data centers could use this decision to argue that special contracts are the only way for utilities to fairly negotiate prices with large loads until regulations catch up to the shifting economic and political realities of large load interconnection demand.  
+
+\tbf{Conclusion:} The question of financing large load interconnections amidst this decade's boom in demand, largely driven by data centers and developments in AI, is likely to dominate near-term questions of changing utility regulations. Utilities want to defer required infrastructure and generation costs onto the loads themselves. The loads cite local monopolistic utilities' legal obligation to provide service to all customers ``without undue discrimination.'' Citing ``cost causation'' principles for energy pricing, residential ratepayers are unwilling to bear these  costs indirectly when utilities bundle the costs into normal operating expenses, dispersing them across all ratepayers. Amidst these concerns, local politicians and business boards are likely to try to offer subsidies for data centers to invest in particular service areas. In trying to solve these disputing claims, one possibility is to standardize contracts across all large loads, disallowing special contracts, thereby increasing transparency and preventing indirect costs from being passed covertly to ratepayers. However, this method will likely be hotly contested by utilities and data centers alike and will require input from FERC, state legislatures, public utility commissions, IOUs, and numerous other stakeholders.  
+
+
+\end{document}

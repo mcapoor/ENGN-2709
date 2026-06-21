@@ -1,0 +1,364 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\geometry{letterpaper, margin=1in}
+\usepackage{graphicx} 
+\usepackage{multicol}
+\usepackage{parskip}
+\usepackage{booktabs}
+\usepackage{array} 
+\usepackage{paralist} 
+\usepackage{verbatim}
+\usepackage{sectsty}
+\usepackage[shortlabels]{enumitem}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{empheq}
+\usepackage{xcolor}
+\usepackage{bbm}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{tikz-cd}
+\usepackage{circuitikz}
+\usepackage{multirow}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{intersections, decorations.markings}
+\tikzset{
+    marking along/.style n args={2}{
+        decoration={
+                markings, 
+                mark=at position #1 with {\arrow{#2}}
+        },
+        postaction={decorate}
+        },
+    marking along/.default={0.5}{>}
+    wavy/.style={
+        decorate,decoration={coil,aspect=0}
+     },
+    two marks/.style n args={1}{
+        decoration={
+            markings,
+            mark=at position 0.25 with {\arrow{#1}},
+            mark=at position 0.75 with {\arrow{#1}}
+         },
+         postaction={decorate}
+    }
+    two marks/.default={>}
+}
+
+\colorlet{mygreen}{green!50!teal}
+\colorlet{darkblue}{blue!60!black}
+
+\newcommand{\ans}[1]{\boxed{\text{#1}}}
+\newcommand{\vecs}[1]{\langle #1\rangle}
+\renewcommand{\hat}[1]{\widehat{#1}}
+
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+
+\newcommand{\ind}{\mathbbm{1}}
+\newcommand{\qed}{\quad \blacksquare}
+
+\newcommand{\brak}[1]{\left\langle #1 \right\rangle}
+\newcommand{\bra}[1]{\left\langle #1 \right\vert}
+\newcommand{\ket}[1]{\left\vert #1 \right\rangle}
+
+\newcommand{\abs}[1]{\left\vert #1 \right\vert}
+\newcommand{\mfX}{\mathfrak{X}}
+\newcommand{\ep}{\varepsilon}
+
+\newcommand{\Ec}{\mathcal{E}}
+\newcommand{\Nc}{\mathcal{N}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\Cc}{\mathcal{C}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\X}{\chi}
+\renewcommand{\L}{\mathcal{L}}
+
+\newcommand{\sub}{\subseteq}
+\newcommand{\st}{\text{ s.t. }}
+\newcommand{\card}{\text{card }}
+\renewcommand{\div}{\vspace*{10pt}\hrule\vspace*{10pt}}
+\newcommand{\surj}{\twoheadrightarrow}
+\newcommand{\inj}{\hookrightarrow}
+\newcommand{\biject}{\hookrightarrow \hspace{-8pt} \rightarrow}
+\renewcommand{\bar}[1]{\overline{#1}}
+\newcommand{\overcirc}[1]{\overset{\circ}{#1}}
+\newcommand{\diam}{\text{diam }}
+\newcommand{\iid}{\overset{	ext{iid}}{\sim}}
+
+\renewcommand{\Re}{\text{Re}\,}
+\renewcommand{\Im}{\text{Im}\,}
+\newcommand{\Var}{\text{Var}\,}
+\newcommand{\Cov}{\text{Cov}\,}
+
+\DeclareMathOperator*{\argmax}{\arg\max}
+\DeclareMathOperator*{\argmin}{\arg\min}
+
+\newcommand{\sign}{\text{sign}\,}
+
+\newcommand*{\tbf}[1]{\ifmmode\mathbf{#1}\else\textbf{#1}\fi}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable, skins}
+\tcbset{enhanced}
+\newenvironment*{tbox}[2][gray]{
+    \begin{tcolorbox}[
+        parbox=false,
+        colback=#1!5!white,
+        colframe=#1!75!black,
+        breakable,
+        title={#2}
+    ]}
+    {\end{tcolorbox}}
+
+\newenvironment*{exercise}[1][red]{
+    \begin{tcolorbox}[
+        parbox=false,
+        colback=#1!5!white,
+        colframe=#1!75!black,
+        breakable
+    ]}
+    {\end{tcolorbox}}
+
+\newenvironment*{proof}[1][blue]{
+\begin{tcolorbox}[
+    parbox=false,
+    colback=#1!5!white,
+    colframe=#1!75!black,
+    breakable
+]}
+{\end{tcolorbox}}
+\newenvironment*{proposition}[1][gray]{
+    \begin{tcolorbox}[
+        parbox=false,
+        colback=#1!5!white,
+        colframe=#1!75!black,
+        breakable
+    ]}
+    {\end{tcolorbox}}
+
+
+\begin{document}
+\begin{multicols}{2}
+    \begin{flushleft}
+        \parbox{0.5\textwidth}{\Large ENGN 2709 - Homework 1}
+    \end{flushleft}
+    \begin{flushright}
+        \tbf{Milan Capoor}\\
+        9 Feb 2026
+    \end{flushright}
+\end{multicols}
+\div
+
+\tbf{1. Who owns the grid?} 
+
+Pick a location where you or someone in your life has lived (not
+Providence) and try to find out what entity (and what type of entity) owns the following
+elements of the electricity sector there:
+\begin{itemize}
+    \item The distribution feeder to the residence
+    \item The retail marketing and billing operation
+    \item The nearest high-voltage transmission line / substation
+    \item The nearest bulk power generator (connected to the high-voltage grid)
+\end{itemize}
+The QER Appendix lists at least 9 types of entities representing different business
+models in the electricity system. Start with the Open Infrastructure Map and the local
+utility website.
+
+\color{darkblue}
+    Almost all power in Metro Atlanta is provided by Georgia Power, a subsidiary of Southern Company, an investor-owned utility (and the second largest utility company in the U.S. in terms of customer base) which also own Mississippi Power, Alabama Power, and several other utilities.\footnote{https://en.wikipedia.org/wiki/Southern\_Company}. According to their ``2025 Facts and Figures'' brochure\footnote{https://www.georgiapower.com/about/company/facts-and-figures.html}, Georgia Power is 
+    \begin{itemize}
+        \item 29\% Nuclear (largely from Plant Vogtle, the largest nuclear power plant in the U.S.)
+        \item 2\% Hydro 
+        \item 8\% mixed renewables
+        \item 40\% Gas and oil 
+        \item 16\% Coal
+    \end{itemize}
+
+    Their largest plants are Plants Vogtle (4.7 GW, nuclear) Bowen (3.2 GW, coal), and McDonough CC (2.5 GW, oil and gas).
+
+    Georgia Power also owns 11,000 miles of transmission lines and 80,000 total miles of distributions lines. Approximately 40\% of their revenue is residential and another 35\% is commercial.
+
+    Within two blocks of my house on the West Side, are a 115 kV substation and a 230 kV transmission line. 10 minutes away is Plant McDonough-Atkinson, a 2.8 GW gas plant.\footnote{https://openinframap.org/\#14.8/33.82717/-84.45255/A,B,I,L,O,P,S,T,W}
+
+\color{black}
+\pagebreak  
+
+\tbf{2. What is an effective policy brief.} 
+
+We will return to the topic again later in the course,
+so this exercise serves as a baseline. In one page, you need to present a persuasive
+recommendation for a policy position on a specific issue. The typical structure of a
+one-page policy memo is:
+\begin{itemize}
+    \item Executive summary, or ``bottom-line up-front, BLUF'';
+    \item Concise, balanced, and plain-language background on the issue;
+    \item Summary of relevant evidence, pro and con;
+    \item Specific recommendation, with reference to broader context or goals.
+\end{itemize}
+The letter of 10/25/2025 from DoE Secretary Wright to the FERC commissioners
+proposes 14 “principles for reform.” Your policy brief addresses the eighth one:
+...load and hybrid facilities should be responsible for 100\% of the network upgrades that
+they are assigned through the interconnection studies. We seek comment on whether
+such costs should be offset through a crediting mechanism and, if so, over how many
+years [See Order No. 2003 at P 22]”
+Note: you are not necessarily supposed to defend Sec. Wright's position, but rather to
+choose your own position and persuade accordingly.
+
+\color{darkblue}
+    \emph{Summary:} Since business stimulus mechanisms are handled through other means (e.g. tax breaks) and reducing hybrid loads' costs will place undue stress on ratepayers, load and hybrid facilities should be responsible for 100\% of the network upgrades that they are assigned through the interconnection studies. No crediting mechanism should be provided.
+
+    \emph{Background:} According to McKinsey, U.S. data center power consumption is expected to reach 35 gigawatts by 2030 (almost double 2022 demand).\footnote{https://www.hdrinc.com/insights/rethinking-data-center-power} A typical datacenter can consume as much as 300 MW, requiring significant grid upgrades and dedicated sub stations and transmission lines.\footnote{Ibid.} 
+
+    However, unlike previous high load infrastructure (e.g. textile mills and refineries), datacenters can come online much faster than local power infrastructure can be built. This can cause significant uncertainty for utilities and datacenter operators regarding the timelines for approvals and development (usually 2-3 years before work on the datacenter begins). \footnote{https://medium.com/the-new-climate/data-centers-need-electricity-fast-but-who-should-pay-781822b975b1s} 
+
+    \emph{Evidence:} Especially since the drive for datacenters is largely driven by the current AI boom and very rapid oscillations in the market,\footnote{https://www.autodesk.com/blogs/construction/data-center-construction/} utilities would be saddled with significant risk if they were responsible for the costs of network upgrades. Theodore Kury at the University of Florida presents two likely negative outcomes of this negotiation process: ``A power plant could be built in advance, only to find out that some or all of its capacity isn't needed. Or no power plant is built, and a data center pops up, competing for a limited supply of electricity.''\footnote{https://medium.com/the-new-climate/data-centers-need-electricity-fast-but-who-should-pay-781822b975b1}
+
+    The main argument for providing credits to hybrid loads is that they provide local economic benefit (for example jobs and tax revenue) and so subsidizing their electricity costs is a way to support local economic development.
+
+    The main arguments against providing credits to hybrid loads are that
+    \begin{enumerate}
+        \item the economic benefits of hybrid loads are often overstated
+        \item the volatility of the tech industry and venture capital (the looming ``AI bubble'') means that taxpayer funds could be wasted subsidizing demand that will either not manifest or will disappear in a few years
+        \item crediting mechanisms in the name of prior existing grid development goals often reward design decisions made by the private hybrid load operators that are not actually aligned with the public grid development goals (for example, a hybrid load operator may opt to build non-renewable generation in an area with abundant renewable resources in order to qualify for credits).
+        \item crediting for the sake of economic development duplicates tax breaks and other economic development incentives that are already in place, raising the costs to tax and ratepayers without providing additional benefits.
+    \end{enumerate}
+
+    \emph{Recommendation:} For these reasons, we recommend requiring hybrid operators with very large loads to be responsible for the full cost of network upgrades incurred by their added demand. Where credits should be considered is solely in the case of hybrid operators whose generation plans aligns with other pre-existing incentives for new generators, commensurate with the benefits provided to the grid in excess of their own added load. 
+\color{black}
+
+\pagebreak 
+\tbf{3. How the power flows.}
+
+The Ocean State Power Plant (OS) is located between the
+ANP Blackstone Energy Project (10 mi. to the northeast) and the Lake Road Generating
+Plant (20 mi. to the southwest) on a 345-kV transmission line. We'll assume that the line
+is rated for 1200 A and the conductors have a reactance of 0.372 $\Omega$/mi (and resistance
+of 0.08 $\Omega$/mi, which we neglect for this problem).
+
+\begin{center}
+\begin{tikzpicture}
+    \draw[fill, blue] (0, 0) circle (10pt) node[above left, xshift=-0.3cm] {ANP}; 
+    \draw[shorten >= 10pt] (0.3, -0.3) -- ++(2, -2) node[midway, above right] {10 mi.};
+    \draw[fill, blue] (2, -2) circle (10pt) node[above right, xshift=0.3cm] {OS}; 
+     \draw[shorten >= 10pt] (2.3, -2.3) -- ++(2, -2) node[midway, above right] {20 mi.};
+    \draw[fill, blue] (4, -4) circle (10pt) node[above right, xshift=0.3cm] {LR}; 
+
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[a.]
+    \item Suppose that OS is offline and preparing to connect. LR is delivering 100 MW
+    over the line to ANP. Using the phase of ANP as the reference (zero angle), what
+    is the phase angle (in radians) at LR and what do you expect the phase angle is
+    at the OS location that the OS generator needs to match in order to connect?
+
+    \color{darkblue}
+        For $P$ real power delivered, 
+        \[P = \frac{V^2}{X} \sin \delta\] 
+        where $X = xd$ is the reactance of the line and $\delta$ is the phase angle difference between the sending and receiving end.
+
+        Between LR and ANP, $X = 0.372 \cdot 30 = 11.16 \Omega$ and $P = 100$ MW, so
+        \[\delta = \arcsin \left(\frac{XP}{V^2}\right) = \arcsin \left(\frac{11.16 * 100,000,000}{345,000^2}\right) = \arcsin 0.00937 \approx \boxed{0.537^{\circ}}\]
+
+        And between ANP and OS, $X = 0.372 \cdot 10 = 3.72 \Omega$, so 
+        \[\delta = \arcsin \left(\frac{XP}{V^2}\right) = \arcsin \left(\frac{3.72 * 100,000,000}{345,000^2}\right) = \arcsin 0.00312 \approx \boxed{0.179^{\circ}}\]
+    
+    \color{black}
+
+
+    \item Once the OS generator connects, it ramps up and changes the power delivered
+    from or absorbed at the 3 sites. Find expressions for the power at each site as
+    functions of the OS phase angle, from the value at the time of connection to a
+    maximum equal to the phase angle at LR. You can assume all units remain at
+    345 kV during the process, and give the results in units of $345^2/(30*0.372)$ MW.
+
+    \color{darkblue}
+        Using the same formula, 
+        \[P^{(i)}(\theta_{OS}) = \frac{V^2}{X} \sin(\theta_{i} - \theta_{OS})\]
+
+        So at ANP (with $\theta_{ANP} = 0$ since LR has maximum phase angle),
+        \[P^{(ANP)}(\theta_{OS}) = \frac{V^2}{X} \sin(0 - \theta_{OS}) = -\frac{V^2}{X} \sin(\theta_{OS}) = \boxed{-\sin(\theta_{OS}) \cdot 10665 \, MW}\]
+        and similarly, at LR, 
+        \[P^{(LR)}(\theta_{OS}) = \boxed{\sin(\theta_{LR} - \theta_{OS}) \cdot 10665 \, MW}\]
+
+
+    \color{black}
+
+    \item If the OS generator is not connected, but there is load connected at that point,
+    some of the power from LR is delivered to that load instead of to ANP. If the load
+    is 50 MW and ANP gets 50 MW, find the phase angle at the load point and at LR.
+
+    \color{darkblue}
+
+        If we take ANP as the reference, then since 50 MW flows from the load to ANP, the phase angle at the load point must be
+        \[\delta = \arcsin \left(\frac{XP}{V^2}\right) = \arcsin \left(\frac{3.72 * 50,000,000}{345,000^2}\right) \approx \boxed{0.089^{\circ}}\]
+
+        Then, we take LR as providing 100 MW to the load and ANP, so the phase angle relative to the load at LR must be
+        \[\delta = \arcsin \left(\frac{XP}{V^2}\right) = \arcsin \left(\frac{7.44 * 100,000,000}{345,000^2}\right) \approx 0.3581^{\circ}\]
+
+        So the phase at LR relative to ANP is approximately $0.089 + 0.3581 = \boxed{0.4471^{\circ}}$.
+    \color{black}
+\end{enumerate}
+
+\pagebreak 
+
+\tbf{4. Per unit system. }
+
+For the system of 3 generators in problem 3 above, the base units
+could be 500 MW and 345 kV. For these units and the conditions of part (c.), give the
+per unit (pu) expressions for each of the following:
+\begin{enumerate}[a.]
+    \item Voltage phasors at LR, OS, and ANP (e.g. at ANP, ),V = 1$\angle$0
+    
+    \color{darkblue}
+        \begin{align*}
+            V_{ANP} &= 1 \angle 0 \\
+            V_{LR} &= 1 \angle 0.537 \\
+            V_{OS} &= 1 \angle 0.179
+        \end{align*}
+    \color{black}
+    \item Base units of current and impedance.
+    
+    \color{darkblue}
+        The base current is $I_{base} = S_{base}/V_{base} = 500/345 \approx 1.449$ kA, and the base impedance is $Z_{base} = V_{base}/I_{base} = 345/1.449 \approx 238.1 \Omega$.
+    \color{black}
+
+    \item Per unit expressions for the impedance of the two sections of transmission line
+    and the current phasors on those sections
+
+    \color{darkblue}
+        Line impedance is $Z = R + jX$, but since we are neglecting resistance, $Z = jX$. For the line between ANP and OS, $X = 3.72 \Omega$, so in per unit,
+        \[Z_{ANP-OS} = \frac{j3.72}{238.1} = \boxed{j0.0156}\]
+        and for the line between OS and LR, $X = 7.44 \Omega$, so in per unit,
+        \[Z_{OS-LR} = \frac{j7.44}{238.1} = \boxed{j0.0312}\]
+
+        Current phasors, meanwhile, are given by 
+        \[I = \frac{V_1 - V_2}{Z}\] 
+
+        So (converting back to radians), 
+        \begin{align*}
+            I_{ANP-OS} &= \frac{1 \angle 0^{\circ} - 1 \angle 0.179^{\circ}}{j0.0156}
+            \\ 
+            &= \frac{1}{j0.0156} e^{j(-0.00312)}\\ 
+            &\approx \boxed{64.1 \angle (-90^{\circ})} \\
+            I_{OS-LR} &= \frac{1\angle 0.537^{\circ} - 1 \angle 0.179^{\circ}}{j0.0312} \\ 
+            &= \frac{1}{j0.0312} e^{j(0.00937 - 0.00312)}\\ 
+            &= \boxed{32.05 \angle (-89.642)^{\circ}}
+        \end{align*}
+        where the $-90^{\circ}$ angle is because the current lags the voltage base unit by 90 degrees.
+    \color{black}
+
+\end{enumerate}
+
+
+\end{document}

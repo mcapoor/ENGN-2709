@@ -1,0 +1,256 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\geometry{letterpaper, margin=1in}
+\usepackage{graphicx} 
+\usepackage{multicol}
+\usepackage{parskip}
+\usepackage{booktabs}
+\usepackage{array} 
+\usepackage{paralist} 
+\usepackage{verbatim}
+\usepackage{sectsty}
+\usepackage[shortlabels]{enumitem}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{empheq}
+\usepackage{xcolor}
+\usepackage{bbm}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{tikz-cd}
+\usepackage{circuitikz}
+\usepackage{multirow}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{intersections, decorations.markings}
+\tikzset{
+    marking along/.style n args={2}{
+        decoration={
+                markings, 
+                mark=at position #1 with {\arrow{#2}}
+        },
+        postaction={decorate}
+        },
+    marking along/.default={0.5}{>}
+    wavy/.style={
+        decorate,decoration={coil,aspect=0}
+     },
+    two marks/.style n args={1}{
+        decoration={
+            markings,
+            mark=at position 0.25 with {\arrow{#1}},
+            mark=at position 0.75 with {\arrow{#1}}
+         },
+         postaction={decorate}
+    }
+    two marks/.default={>}
+}
+
+\colorlet{mygreen}{green!50!teal}
+\colorlet{darkblue}{blue!60!black}
+
+\newcommand{\ans}[1]{\boxed{\text{#1}}}
+\newcommand{\vecs}[1]{\langle #1\rangle}
+\renewcommand{\hat}[1]{\widehat{#1}}
+
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+
+\newcommand{\ind}{\mathbbm{1}}
+\newcommand{\qed}{\quad \blacksquare}
+
+\newcommand{\brak}[1]{\left\langle #1 \right\rangle}
+\newcommand{\bra}[1]{\left\langle #1 \right\vert}
+\newcommand{\ket}[1]{\left\vert #1 \right\rangle}
+
+\newcommand{\abs}[1]{\left\vert #1 \right\vert}
+\newcommand{\mfX}{\mathfrak{X}}
+\newcommand{\ep}{\varepsilon}
+
+\newcommand{\Ec}{\mathcal{E}}
+\newcommand{\Nc}{\mathcal{N}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\Cc}{\mathcal{C}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\X}{\chi}
+\renewcommand{\L}{\mathcal{L}}
+
+\newcommand{\sub}{\subseteq}
+\newcommand{\st}{\text{ s.t. }}
+\newcommand{\card}{\text{card }}
+\renewcommand{\div}{\vspace*{10pt}\hrule\vspace*{10pt}}
+\newcommand{\surj}{\twoheadrightarrow}
+\newcommand{\inj}{\hookrightarrow}
+\newcommand{\biject}{\hookrightarrow \hspace{-8pt} \rightarrow}
+\renewcommand{\bar}[1]{\overline{#1}}
+\newcommand{\overcirc}[1]{\overset{\circ}{#1}}
+\newcommand{\diam}{\text{diam }}
+\newcommand{\iid}{\overset{	ext{iid}}{\sim}}
+
+\renewcommand{\Re}{\text{Re}\,}
+\renewcommand{\Im}{\text{Im}\,}
+\newcommand{\Var}{\text{Var}\,}
+\newcommand{\Cov}{\text{Cov}\,}
+
+\DeclareMathOperator*{\argmax}{\arg\max}
+\DeclareMathOperator*{\argmin}{\arg\min}
+
+\newcommand{\sign}{\text{sign}\,}
+
+\newcommand*{\tbf}[1]{\ifmmode\mathbf{#1}\else\textbf{#1}\fi}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable, skins}
+\tcbset{enhanced}
+\newenvironment*{tbox}[2][gray]{
+    \begin{tcolorbox}[
+        parbox=false,
+        colback=#1!5!white,
+        colframe=#1!75!black,
+        breakable,
+        title={#2}
+    ]}
+    {\end{tcolorbox}}
+
+\newenvironment*{exercise}[1][red]{
+    \begin{tcolorbox}[
+        parbox=false,
+        colback=#1!5!white,
+        colframe=#1!75!black,
+        breakable
+    ]}
+    {\end{tcolorbox}}
+
+\newenvironment*{proof}[1][blue]{
+\begin{tcolorbox}[
+    parbox=false,
+    colback=#1!5!white,
+    colframe=#1!75!black,
+    breakable
+]}
+{\end{tcolorbox}}
+\newenvironment*{proposition}[1][gray]{
+    \begin{tcolorbox}[
+        parbox=false,
+        colback=#1!5!white,
+        colframe=#1!75!black,
+        breakable
+    ]}
+    {\end{tcolorbox}}
+
+
+\begin{document}
+\begin{multicols}{2}
+    \begin{flushleft}
+        \parbox{0.5\textwidth}{\Large ENGN 2709: Homework 4}
+    \end{flushleft}
+    \begin{flushright}
+        \tbf{Milan Capoor}\\
+        27 April 2026
+    \end{flushright}
+\end{multicols}
+\div
+
+\tbf{1. Hosting capacity.} As an illustration of the kind of simulations carried out to determine
+a feeder’s capacity to host PV generation, you will work with the EPRI test circuit ckt5,
+which can be found in the EPRITestCircuits folder under OpenDSS. (Copy the ckt5
+folder to your desired project location.) According to the Readme.pdf, this feeder
+delivers about 2 MW and serves 1379 customers. One of the basic constraints on
+distribution-level PV is that the voltage profile on the feeder should remain within 5\% of
+nominal (12.47 kV for this example). Depending on where the PV is located and how
+much power it generates, that could be easy to do, or it could be impossible without
+reducing the power output from the PV generator.
+\begin{enumerate}[a.]
+    \item First get familiar with navigating this circuit using the graphical interface. After opening OpenDSS-G, select the ``Translator'' icon in the lower left of the ``Tools'' palette, then the ``OpenDSS to OpenDSS-G'' button. Use the dialog box to browse to the Master\_ckt5 file and hit the ``Start'' button. You should be getting something like this after the model loads and you use the ``Tools'' menu to turn on ``Show buses''. The ``Configuration'' button lets you pick colors:
+
+    \item Use ``Tools --> Inspector --> Object navigator'' to find bus 107782. It is about as far away from the substation transformer as you can get. Zoom in and ``Show bus names'' to check you are in the right place. Note the name of the line feeding bus 107782.
+    
+   \color{darkblue}
+        Bus 107782 is only connected to \texttt{mdv201\_da\_8\_935\_abc107782}
+   \color{black}
+
+
+    \item Another location of interest is bus 14851. Find that and check the name of the line connecting towards the substation. This spot is closer to the head of the feeder, so PV generation placed here should have a different influence on the voltage profile.
+    
+     \color{darkblue}
+        Bus 14851 is connected to the substation via \texttt{mdv201\_hn\_2\_730\_b14851}
+    \color{black}
+
+    \item For the baseline case, open OpenDSS and load the Run\_ckt5.dss file. Select all
+    of the lines of code and then ``ctrl-D'' to ``Do'' all the commands. There should be
+    a progress bar as the yearly time-stepping goes on, followed by several plot outputs. At this point, you can interact with the circuit model, including making changes and re-running selected
+    commands. To check that you have things behaving correctly, the ``plot profile'' command should be producing something like what’s shown here.
+
+    \begin{center}
+        \includegraphics[width=0.5\textwidth]{Images/baseline.png}
+    \end{center}
+
+    \item Add a PV system at bus 107782. Use this command: \texttt{ New PVSystem.3P\_ExistingSite4\ phases=3 bus1=107782 kV=12.47 kVA=5280 irradiance=1 Pmpp=4800 pf=1 \%cutin=0.1 \%cutout=0.1}
+       
+    
+    The power of around 5 MW is enough compared to the loads on this feeder that you should find a lot of overvoltages. To get the report, look for the DI\_VoltExceptions\_1 file in the ckt5-simplemeter folder. Choose a time step where the number of overvoltages is the greatest and get a profile plot like the one shown above.
+
+    \color{darkblue}
+        This bus gives 
+
+        \begin{center}
+            \begin{tabular}{c|c}
+                & Number \\ \hline
+                Total overvoltages & 1,014,686\\ 
+                Total undervoltages & 0\\ 
+                Total LV overvoltages & 1,320,753\\
+                Total LV undervoltages & 0\\ 
+                
+            \end{tabular}
+        \end{center}
+        with the most overvoltages (233) at hour 7397.
+
+        We can plot
+
+        \begin{center}
+            \includegraphics[width=0.5\textwidth]{Images/107782.png}
+        \end{center}
+
+    \color{black}
+
+
+    \item Change the PV generator to bus 14851, closer to the substation, and repeat the simulation out to the time step in (e) that was the worst case. Show the corresponding profile plot.
+    
+    \color{darkblue}
+        \begin{center}
+            \includegraphics[width=0.5\textwidth]{Images/14851.png}
+
+            \begin{tabular}{c|cc}
+                & Number\\ \hline
+                Total overvoltages & 164,080\\ 
+                Total undervoltages & 0\\ 
+                Total LV overvoltages & 124, 248\\
+                Total LV undervoltages & 55
+            \end{tabular}
+
+        \end{center}
+        with the most overvoltages (122) at hour 2189. 
+
+
+
+    \color{black}
+    
+    \item How much PV power (approximately) can be supplied at bus 107782 without creating any overvoltages? Same question for bus 14851
+
+    \color{darkblue}
+    
+        On bus 14851, we have 40 overvoltages at 2500 kVA and \texttt{Pmmp=2300} but no overvoltages at 2300 kVA and \texttt{Pmmp=2100}. 
+        
+        On bus 107782, we have 2357 overvoltages at 1500 kVA and \texttt{Pmmp=1300} but no overvoltages at 1300 kVA and \texttt{Pmmp=1150}. 
+    \color{black}
+\end{enumerate}
+\end{document}

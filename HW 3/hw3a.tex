@@ -1,0 +1,253 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\geometry{letterpaper, margin=1in}
+\usepackage{graphicx} 
+\usepackage{multicol}
+\usepackage{parskip}
+\usepackage{booktabs}
+\usepackage{array} 
+\usepackage{paralist} 
+\usepackage{verbatim}
+\usepackage{sectsty}
+\usepackage[shortlabels]{enumitem}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkblue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{empheq}
+\usepackage{xcolor}
+\usepackage{bbm}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{tikz-cd}
+\usepackage{circuitikz}
+\usepackage{multirow}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{intersections, decorations.markings}
+\tikzset{
+    marking along/.style n args={2}{
+        decoration={
+                markings, 
+                mark=at position #1 with {\arrow{#2}}
+        },
+        postaction={decorate}
+        },
+    marking along/.default={0.5}{>}
+    wavy/.style={
+        decorate,decoration={coil,aspect=0}
+     },
+    two marks/.style n args={1}{
+        decoration={
+            markings,
+            mark=at position 0.25 with {\arrow{#1}},
+            mark=at position 0.75 with {\arrow{#1}}
+         },
+         postaction={decorate}
+    }
+    two marks/.default={>}
+}
+
+\colorlet{mygreen}{green!50!teal}
+\colorlet{darkblue}{blue!60!black}
+
+\newcommand{\ans}[1]{\boxed{\text{#1}}}
+\newcommand{\vecs}[1]{\langle #1\rangle}
+\renewcommand{\hat}[1]{\widehat{#1}}
+
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+
+\newcommand{\ind}{\mathbbm{1}}
+\newcommand{\qed}{\quad \blacksquare}
+
+\newcommand{\brak}[1]{\left\langle #1 \right\rangle}
+\newcommand{\bra}[1]{\left\langle #1 \right\vert}
+\newcommand{\ket}[1]{\left\vert #1 \right\rangle}
+
+\newcommand{\abs}[1]{\left\vert #1 \right\vert}
+\newcommand{\mfX}{\mathfrak{X}}
+\newcommand{\ep}{\varepsilon}
+
+\newcommand{\Ec}{\mathcal{E}}
+\newcommand{\Nc}{\mathcal{N}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\Cc}{\mathcal{C}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\X}{\chi}
+\renewcommand{\L}{\mathcal{L}}
+
+\newcommand{\sub}{\subseteq}
+\newcommand{\st}{\text{ s.t. }}
+\newcommand{\card}{\text{card }}
+\renewcommand{\div}{\vspace*{10pt}\hrule\vspace*{10pt}}
+\newcommand{\surj}{\twoheadrightarrow}
+\newcommand{\inj}{\hookrightarrow}
+\newcommand{\biject}{\hookrightarrow \hspace{-8pt} \rightarrow}
+\renewcommand{\bar}[1]{\overline{#1}}
+\newcommand{\overcirc}[1]{\overset{\circ}{#1}}
+\newcommand{\diam}{\text{diam }}
+\newcommand{\iid}{\overset{	ext{iid}}{\sim}}
+
+\renewcommand{\Re}{\text{Re}\,}
+\renewcommand{\Im}{\text{Im}\,}
+\newcommand{\Var}{\text{Var}\,}
+\newcommand{\Cov}{\text{Cov}\,}
+
+\DeclareMathOperator*{\argmax}{\arg\max}
+\DeclareMathOperator*{\argmin}{\arg\min}
+
+\newcommand{\sign}{\text{sign}\,}
+
+\newcommand*{\tbf}[1]{\ifmmode\mathbf{#1}\else\textbf{#1}\fi}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable, skins}
+\tcbset{enhanced}
+\newenvironment*{tbox}[2][gray]{
+    \begin{tcolorbox}[
+        parbox=false,
+        colback=#1!5!white,
+        colframe=#1!75!black,
+        breakable,
+        title={#2}
+    ]}
+    {\end{tcolorbox}}
+
+\newenvironment*{exercise}[1][red]{
+    \begin{tcolorbox}[
+        parbox=false,
+        colback=#1!5!white,
+        colframe=#1!75!black,
+        breakable
+    ]}
+    {\end{tcolorbox}}
+
+\newenvironment*{proof}[1][blue]{
+\begin{tcolorbox}[
+    parbox=false,
+    colback=#1!5!white,
+    colframe=#1!75!black,
+    breakable
+]}
+{\end{tcolorbox}}
+\newenvironment*{proposition}[1][gray]{
+    \begin{tcolorbox}[
+        parbox=false,
+        colback=#1!5!white,
+        colframe=#1!75!black,
+        breakable
+    ]}
+
+\begin{document}
+\begin{multicols}{2}
+    \begin{flushleft}
+        \parbox{0.5\textwidth}{\Large ENGN 2709 - Homework 3 Part 1}
+    \end{flushleft}
+    \begin{flushright}
+        \tbf{Milan Capoor}\\
+        20 March 2026
+    \end{flushright}
+\end{multicols}
+\div
+
+\tbf{1. Preliminary project / case study proposal.} 
+
+Submit a one-paragraph description of a final project / case study that you would like to prepare and present during the Apr. 29 - May 12 period. The main points to be covered:
+\begin{enumerate}[a.]
+    \item What is the area of study, specific issue, context, and motivation for this topic? Give a working title and articulate a goal.
+    \item What type of project --- is this a policy brief, a background memo, a review and
+    analysis of recent / current events, a data gathering / data generation and
+    modeling task, some combination of the above?
+    \item What sources and tools will be employed?
+\end{enumerate}
+
+You may change your mind about these items after turning in the assignment --- this is only a draft. You will be asked to refine the project and its tasks in subsequent assignments.
+
+\color{darkblue}
+    So far, the most interesting assignments/topics for me have been Matpower and the interconnection queues. I found the IEEE 39 bus New England system Matpower case file \footnote{https://matpower.org/docs/ref/matpower5.0/case39.html} and would be interested in some kind of analysis of upgrades required to the system to accommodate new generation. 
+
+    Given the nodes and edges in the Matpower file, I generated this graph: 
+
+    \begin{center}
+        \includegraphics[width=\textwidth]{Images/case39.png}
+    \end{center}
+
+    and color-coded the edges by rateA capacity. It could be interesting to try adding different types of generation in different sections to see how the power flows change. 
+
+    I would love to talk more with you about what kind of data analysis/ power flow calculations you think would be interesting. Working title is ``Simulating an Interconnection Feasibility Study for the IEEE 39 Bus System'' but am very open to suggestions and redirection. 
+
+
+\color{black}
+
+
+
+\pagebreak
+
+\tbf{2. GREET regional analysis of plug-in vehicles. }
+
+I created a stationary process called ``Electricity Selector'' which takes three electricity inputs from a previous process and produces one electricity output.
+
+\begin{center}
+    \includegraphics[width=\textwidth]{Images/stationary_process.png}
+\end{center}
+
+This is used with the non-distributed eGRID MROE, MROW, and NEWE mixes and a transmission/distribution process to create the ``Distributed - U.S. Regional Mix.''
+
+\begin{center}
+    \includegraphics[width=\textwidth]{Images/regional_mix.png}
+\end{center}
+
+With this mix, I changed the electricity input for the following vehicles from ``Distributed - U.S. Mix'' to ``Distributed - U.S. Regional Mix'' 
+\begin{itemize}
+    \item Car: EV300 - Electricity (Type 1 Li-Ion/NMC622 Conventional Material)
+    \item Car: SI PHEV - CA gasoline and Electricity
+    \item Car: SI PHEV - E10 and Electricity (Type 1 Li-Ion/NMC622 Conventional Material)
+    \item SUV: EV - Electricity (Type 1 Li-Ion/NMC622 Conventional Material)
+    \item SUV: SI PHEV - E10 and Electricity (Type 1 Li-Ion/NMC622 Conventional Material)
+\end{itemize}
+
+As internal combustion vehicles, the following remained unchanged:
+\begin{itemize}
+    \item Car: SI ICEV - CA gasoline
+    \item Car: SI ICEV - E10 (Type 1 Conventional Material)
+    \item SUV: SI ICEV - E10 (Type 1 Conventional Material)
+\end{itemize}
+
+Running the simulations, I find these graphs for total energy use: 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Images/MROE.png}
+    \caption{eGRID MROE Mix}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Images/MROW.png}
+    \caption{eGRID MROW Mix}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Images/NEWE.png}
+    \caption{eGRID NEWE Mix}
+\end{figure}
+
+The full results are stored here: \href{https://docs.google.com/spreadsheets/d/13X2HBRDr-YZAxKZveKZM8KJxGLIEoHdxZuIgJIaR51c/edit?usp=sharing}{U.S. Regional Mix WTW Analysis }
+
+\end{document}

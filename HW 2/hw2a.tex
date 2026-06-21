@@ -1,0 +1,614 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\geometry{letterpaper, margin=0.25in}
+\usepackage{graphicx} 
+\usepackage{multicol}
+\usepackage{parskip}
+\usepackage{booktabs}
+\usepackage{array} 
+\usepackage{paralist} 
+\usepackage{verbatim}
+\usepackage{sectsty}
+\usepackage[shortlabels]{enumitem}
+\usepackage{listings}
+\usepackage{matlab-prettifier}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{empheq}
+\usepackage{xcolor}
+\usepackage{bbm}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{tikz-cd}
+\usepackage{circuitikz}
+\usepackage{multirow}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{intersections, decorations.markings}
+\tikzset{
+    marking along/.style n args={2}{
+        decoration={
+                markings, 
+                mark=at position #1 with {\arrow{#2}}
+        },
+        postaction={decorate}
+        },
+    marking along/.default={0.5}{>}
+    wavy/.style={
+        decorate,decoration={coil,aspect=0}
+     },
+    two marks/.style n args={1}{
+        decoration={
+            markings,
+            mark=at position 0.25 with {\arrow{#1}},
+            mark=at position 0.75 with {\arrow{#1}}
+         },
+         postaction={decorate}
+    }
+    two marks/.default={>}
+}
+
+\colorlet{mygreen}{green!50!teal}
+\colorlet{darkblue}{blue!60!black}
+
+\newcommand{\ans}[1]{\boxed{\text{#1}}}
+\newcommand{\vecs}[1]{\langle #1\rangle}
+\renewcommand{\hat}[1]{\widehat{#1}}
+
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+
+\newcommand{\ind}{\mathbbm{1}}
+\newcommand{\qed}{\quad \blacksquare}
+
+\newcommand{\brak}[1]{\left\langle #1 \right\rangle}
+\newcommand{\bra}[1]{\left\langle #1 \right\vert}
+\newcommand{\ket}[1]{\left\vert #1 \right\rangle}
+
+\newcommand{\abs}[1]{\left\vert #1 \right\vert}
+\newcommand{\mfX}{\mathfrak{X}}
+\newcommand{\ep}{\varepsilon}
+
+\newcommand{\Ec}{\mathcal{E}}
+\newcommand{\Nc}{\mathcal{N}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\Cc}{\mathcal{C}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\X}{\chi}
+\renewcommand{\L}{\mathcal{L}}
+
+\newcommand{\sub}{\subseteq}
+\newcommand{\st}{\text{ s.t. }}
+\newcommand{\card}{\text{card }}
+\renewcommand{\div}{\vspace*{10pt}\hrule\vspace*{10pt}}
+\newcommand{\surj}{\twoheadrightarrow}
+\newcommand{\inj}{\hookrightarrow}
+\newcommand{\biject}{\hookrightarrow \hspace{-8pt} \rightarrow}
+\renewcommand{\bar}[1]{\overline{#1}}
+\newcommand{\overcirc}[1]{\overset{\circ}{#1}}
+\newcommand{\diam}{\text{diam }}
+\newcommand{\iid}{\overset{	ext{iid}}{\sim}}
+
+\renewcommand{\Re}{\text{Re}\,}
+\renewcommand{\Im}{\text{Im}\,}
+\newcommand{\Var}{\text{Var}\,}
+\newcommand{\Cov}{\text{Cov}\,}
+
+\DeclareMathOperator*{\argmax}{\arg\max}
+\DeclareMathOperator*{\argmin}{\arg\min}
+
+\newcommand{\sign}{\text{sign}\,}
+
+\newcommand*{\tbf}[1]{\ifmmode\mathbf{#1}\else\textbf{#1}\fi}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable, skins}
+\tcbset{enhanced}
+\newenvironment*{tbox}[2][gray]{
+    \begin{tcolorbox}[
+        parbox=false,
+        colback=#1!5!white,
+        colframe=#1!75!black,
+        breakable,
+        title={#2}
+    ]}
+    {\end{tcolorbox}}
+
+\newenvironment*{exercise}[1][red]{
+    \begin{tcolorbox}[
+        parbox=false,
+        colback=#1!5!white,
+        colframe=#1!75!black,
+        breakable
+    ]}
+    {\end{tcolorbox}}
+
+\newenvironment*{proof}[1][blue]{
+\begin{tcolorbox}[
+    parbox=false,
+    colback=#1!5!white,
+    colframe=#1!75!black,
+    breakable
+]}
+{\end{tcolorbox}}
+\newenvironment*{proposition}[1][gray]{
+    \begin{tcolorbox}[
+        parbox=false,
+        colback=#1!5!white,
+        colframe=#1!75!black,
+        breakable
+    ]}
+    {\end{tcolorbox}}
+
+
+\begin{document}
+\begin{multicols}{2}
+    \begin{flushleft}
+        \parbox{0.5\textwidth}{\Large ENGN 2709 - Homework 2 Part 1}
+    \end{flushleft}
+    \begin{flushright}
+        \tbf{Milan Capoor}\\
+        25 Feb 2026
+    \end{flushright}
+\end{multicols}
+\div
+
+\tbf{1. Basic power flow calculations. } Use the \texttt{case2.m} file as a starting point in Matpower to make sure you can get the same results as shown in class. Then try these modifications
+to answer the following:
+\begin{enumerate}[a.]
+    \item The power specified at gen 1 in the case file is 0 MW, but the power solution for generation at bus 1 is 0.11 MW. Why? Does gen 1 need to be in the case at all?
+    
+    \color{darkblue}
+        The generator at bus 1 is the slack bus. Bus 2 is generating only the real power for the load so the slack bus needs to balance the line losses and reactive power. If gen 1 were not in the case, the power flow solution would be infeasible because there would be no way to balance the losses and reactive power.
+    \color{black}
+
+    \item How much power should be generated by gen 2 if you want it to deliver 0.8 MW to the load? Why the difference?
+    
+    \color{darkblue}
+        If Gen 2 produces 0.97 MW, then 0.8 MW is delivered to the load and Gen 1 is asked to produce 0 MW. The difference is due to line losses and reactive power.
+    \color{black}
+
+    \item Change the base power to 100 MW and the basekV to 115. Adjust zbase accordingly and rebalance so that gen 2 produces enough to deliver 80 MW to the load. Is the difference (gen 2 - load) more or less, as a proportion of the load, compared to the result in (b)? Why the difference?
+    
+    \color{darkblue}
+        If we set \texttt{baseMVA=100}, \texttt{zbase=($115^2$)/100}, \texttt{basekV=115}, and Gen 2 producing 81 MW, then 80.23 MW is delivered to the load. Our losses are much lower as a proportion of the load since losses are proportional to $I^2 = (S/V)^2$ and $\frac{100}{115} \ll \frac{1}{4/\sqrt 2}$
+    \color{black}
+
+\end{enumerate}
+
+\pagebreak
+
+\texttt{2. case3.m}. Create a 3-bus example according to the one-line diagram shown here. The total load is 410 MW as pictured, and the 4
+generators have the following characteristics:
+
+\begin{center}
+\begin{tabular}{c|c|c}
+            Gen & Capacity (MW) & Type \\ \midrule 
+            A & 140 & Solar + battery\\ 
+            B & 285 & NG Combined Cycle\\ 
+            C & 90 & Grid mix\\ 
+            D & 85 & NG Turbine
+        \end{tabular}
+
+        \includegraphics[width=0.5\textwidth]{Images/3bus.png}
+\end{center}
+
+This circuit has parallel paths --- for any pair of buses, there are two paths, a direct one and a path that goes through the remaining bus. That aspect is very common and leads to various counter-intuitive results to be explored in subsequent problems. For this problem, we want to get a power flow solution using as much renewable energy as
+possible and answer the question: what is the percentage of renewable energy delivered at each of the loads?
+
+\begin{enumerate}[a.]
+    \item Set bus 2 as the slack bus and use a 100-MVA power base, 115 kV lines. The reactances on lines 1-2 and 1-3 are j0.2 pu; on line 2-3 it is j0.1 pu. For now you can assume zero resistances.
+
+\item Dispatch the generators (assign MW of injection, any value up to the capacity)
+
+\begin{lstlisting}[style=Matlab-editor, basicstyle=\ttfamily\tiny, numbers=none]
+function mpc = case3
+%   MATPOWER
+%% MATPOWER Case Format : Version 2
+mpc.version = '2';
+
+%%-----  Power Flow Data  -----%%
+%% system MVA base
+line_voltage = 115;
+mpc.baseMVA = 100;
+
+zbase = line_voltage^2/mpc.baseMVA;
+
+Vmax = 1.1;
+Vmin =  0.9;
+
+%% bus data
+%	bus_i	type Pd	Qd	Gs	Bs	area	Vm	Va	baseKV	zone	Vmax	Vmin
+mpc.bus = [
+    1	2   50  0   0   0   1	1   0  line_voltage  1	Vmax   Vmin;
+    2   3   60  0   0   0   1   1   0  line_voltage  1  Vmax   Vmin;
+    3   2   300 0   0   0   1   1   0  line_voltage  1  Vmax   Vmin;
+];
+
+%% generator data
+%	bus	Pg	Qg	Qmax	Qmin	Vg	mBase	status	Pmax	Pmin	Pc1	Pc2	Qc1min	Qc1max	Qc2min	Qc2max	ramp_agc	ramp_10	ramp_30	ramp_q	apf
+mpc.gen = [
+    1	140 0  100 -100  1  100 1  140  0  0  0	0	0	0	0	0	0	0	0	0;
+    1   185 0  100 -100  1  100 1  285	0  0  0	0	0	0	0	0	0	0	0	0; 
+    2   0   0  100 -100  1  100 1  90	0  0  0	0	0	0	0	0	0	0	0	0; 
+    3   85  0  100 -100  1  100 1  85	0  0  0	0	0	0	0	0	0	0	0	0; 
+];
+
+
+%% branch data
+x1 = 0.2;
+x2 = 0.2;
+x3 = 0.1;
+
+%	fbus	tbus	r	x	b	rateA	rateB	rateC	ratio	angle	status	angmin	angmax
+mpc.branch = [
+    1	2   0	x1	0   250	250	250	0	0	1	-360	360;
+    1	3   0	x2	0   250	250	250	0	0	1	-360	360;
+    2   3   0	x3	0   250	250	250	0	0	1	-360	360;
+ ];
+
+\end{lstlisting}
+\item Check that the slack bus is not representing any imbalance and correct dispatch as necessary --- in other words, find a condition with no power being exchanged with the “grid mix” generator.
+
+\color{darkblue}
+    Dispatching gen A at 140 MW, gen B at 185 MW, gen C at 0 MW, and gen D at 85 MW satisfies the load requirements while requiring 0 MW and 0.13 MVAr from bus 2. 
+\color{black}
+
+\item Find the renewable fraction for each load, and then the renewable fraction for the aggregated load (a weighted sum). Each bus is considered a perfect mixer: all power into the bus is considered to define the renewable mix; each line or load carrying power away from the bus is considered to bear this same mix. The “grid mix” generator is assumed to be 15\% renewables, representative of the ISO-NE
+grid recently.
+
+\color{darkblue}
+    Under this mix, 112 MW is delivered on line 1-2 with 153 MW on 1-3 and 62 MW on 2-3. This means that the full 50 MW at load 1 is delivered by generators A and B at a ratio $\frac{140}{140 + 185} \approx 43\%$ renewable. 
+
+    Gen C is not delivering any power and no power is flowing from bus 3 to bus 2, so the renewable fraction at load 2 is also 43\%. At load 3, the renewable fraction is $\frac{140}{140 + 185 + 85} \approx 34\%$.
+
+    The  renewable fraction for the aggregated load is 
+    \[\underbrace{\frac{140}{140 + 185} \cdot \frac{50}{410}}_{\text{Load 1}} + \underbrace{\frac{140}{140 + 185} \cdot \frac{60}{410}}_{\text{Load 2}} + \underbrace{\frac{140}{140 + 185 + 85} \cdot \frac{300}{410}}_{\text{Load 3}} = 36.5\%\]
+
+\color{black}
+
+\item Finally, is there an adjustment to the dispatch so that some amount of the “grid mix” power is delivered in order to increase the aggregate renewable mix? Find the best case, and the aggregated mix for this case.
+
+\color{darkblue}
+    Currently, the grid mix is not dispatched at all. Since it is 15\% renewable, we could use it to reduce the natural gas generation at gen D and increase the renewable fraction at load 3. 
+
+    Under the scheme 
+
+    \begin{center}
+        \begin{tabular}{c|c}
+            generator & dispatch (MW) \\ \midrule
+            A & 140 \\
+            B & 100 \\
+            C & 90 \\
+            D & 85
+        \end{tabular}
+    \end{center}
+
+    \begin{lstlisting}[style=Matlab-editor, basicstyle=\ttfamily\tiny, numbers=none]
+        %% generator data
+        %	bus	Pg	Qg	Qmax	Qmin	Vg	mBase	status	Pmax	Pmin	Pc1	Pc2	Qc1min	Qc1max	Qc2min	Qc2max	ramp_agc	ramp_10	ramp_30	ramp_q	apf
+        mpc.gen = [
+            1	140 0  100 -100  1  100 1  140  0  0  0	0	0	0	0	0	0	0	0	0;
+            1   100 0  100 -100  1  100 1  285	0  0  0	0	0	0	0	0	0	0	0	0; 
+            2   90  0  100 -100  1  100 1  90	0  0  0	0	0	0	0	0	0	0	0	0; 
+            3   85  0  100 -100  1  100 1  85	0  0  0	0	0	0	0	0	0	0	0	0; 
+        ];
+    \end{lstlisting}
+
+    we have aggregate renewable fraction of 
+    \[\underbrace{\frac{140}{140+100} \cdot \frac{50}{410}}_{\text{Load 1}} + \underbrace{\frac{140 + (0.15)(90)}{140+100+90} \cdot \frac{60}{410}}_{\text{Load 2}} + \underbrace{\underbrace{\frac{140}{140+100} \cdot \frac{119}{410}}_{\text{Load 3 along 1-3}} + \underbrace{\frac{140 + (0.15)(90)}{140+100+90} \cdot \frac{96}{410}}_{\text{Load 3 along 2-3}}}_{\text{Load 3}} = 41.7\%\]
+
+    with only 0.36 MVAr line losses (less than if we had removed dispatch from gen D instead of gen B). 
+
+\color{black}
+
+\end{enumerate}
+
+\pagebreak 
+
+\tbf{3. An optimal power flow calculation (economic dispatch).} Use your case3.m file from
+the previous problem. Add a table of generator costs as follows:
+
+\begin{lstlisting}[style=Matlab-editor, basicstyle=\ttfamily\small, numbers=none]
+%% generator cost data
+% 1 startup shutdown n x1 y1 ... xn yn
+% 2 startup shutdown n c(n-1) ... c0
+mpc.gencost = [
+    2 0 0 2 7.5 0;
+    2 0 0 2 6 0;
+    2 0 0 2 14 0;
+    2 0 0 2 10 0;
+];
+\end{lstlisting}
+
+The format here is that the generators are listed in the same order as they appear in the
+mpc.gen declaration. Column 5 represents the cost in \$/MWh. (These values are not real-world, which today would be in the range of \$40/MWh for NG units in ISO-NE.) Run an optimal power flow calculation (\texttt{runopf('case3');}). For this usage, you should have the Pmax values of the generators set to the maximum capacities. The Pg values
+don't matter, as this calculation finds the optimal values for the lowest cost dispatch. The rateA values for the branches for now should be set high enough that none of the lines are constrained (meaning they have sufficient capacity for any needed power
+flow).
+
+\begin{enumerate}[a.]
+    \item What are the locational marginal prices (\$/MWh at each bus) and the total cost of the dispatch? Which generator is marginal (delivers the next MWh)? To read the total cost of the dispatch, you can run \texttt{results=runopf(‘case3')}. The \texttt{results.f} field carries the total dollars.
+    
+    \color{darkblue}
+        If we dispatch all of gen B and 125 MW of gen A's 140 MW capacity, then we can meet the load requirements at a total cost of 2647.50 \$/hr. In this case, gen A is the marginal generator and the LMPs at all three buses are \$7.5/MWh.
+    \color{black}
+
+    \item All lines have a maximum capacity and for all except the longest ones, the limit is a thermal constraint, due to resistance heating. For this part, add a resistance to each of the lines, equal to 0.12 times the reactance value. Show that gen D becomes the marginal generator and explain why the locational marginal prices (LMPs) at bus 1 and bus 2 are less than the \$10 price of the marginal generator.
+    
+    \color{darkblue}
+        \begin{lstlisting}[style=Matlab-editor, basicstyle=\ttfamily\tiny, numbers=none]
+function mpc = case3
+%   MATPOWER
+%% MATPOWER Case Format : Version 2
+mpc.version = '2';
+
+%%-----  Power Flow Data  -----%%
+%% system MVA base
+line_voltage = 115;
+mpc.baseMVA = 100;
+
+zbase = line_voltage^2/mpc.baseMVA;
+
+Vmax = 1.1;
+Vmin =  0.9;
+
+%% bus data
+%	bus_i	type Pd	Qd	Gs	Bs	area	Vm	Va	baseKV	zone	Vmax	Vmin
+mpc.bus = [
+    1	2   50  0   0   0   1	1   0  line_voltage  1	Vmax   Vmin;
+    2   3   60  0   0   0   1   1   0  line_voltage  1  Vmax   Vmin;
+    3   2   300 0   0   0   1   1   0  line_voltage  1  Vmax   Vmin;
+];
+
+%% generator data
+%	bus	Pg	Qg	Qmax	Qmin	Vg	mBase	status	Pmax	Pmin	Pc1	Pc2	Qc1min	Qc1max	Qc2min	Qc2max	ramp_agc	ramp_10	ramp_30	ramp_q	apf
+mpc.gen = [
+    1 0 0  100 -100  1  100 1  140  0  0  0	0	0	0	0	0	0	0	0	0;
+    1 0 0  100 -100  1  100 1  285  0  0  0	0	0	0	0	0	0	0	0	0; 
+    2 0 0  100 -100  1  100 1  90   0  0  0	0	0	0	0	0	0	0	0	0; 
+    3 0 0  100 -100  1  100 1  85   0  0  0	0	0	0	0	0	0	0	0	0; 
+];
+
+
+%% branch data
+x1 = 0.2;
+x2 = 0.2;
+x3 = 0.1;
+r = 0.12;
+
+%	fbus	tbus	r	x	b	rateA	rateB	rateC	ratio	angle	status	angmin	angmax
+mpc.branch = [
+    1	2   r*x1    x1	0   250	250	250	0	0	1	-360	360;
+    1	3   r*x2    x2	0   250	250	250	0	0	1	-360	360;
+    2   3   r*x3    x3	0   250	250	250	0	0	1	-360	360;
+ ];
+
+%% generator cost data
+% 1 startup shutdown n x1 y1 ... xn yn
+% 2 startup shutdown n c(n-1) ... c0
+mpc.gencost = [
+    2 0 0 2 7.5 0;
+    2 0 0 2 6 0;
+    2 0 0 2 14 0;
+    2 0 0 2 10 0;
+];
+\end{lstlisting}
+
+
+        With this line resistance, our new dispatch schedule is 
+
+        \begin{center}
+            \begin{tabular}{c|c}
+                generator & dispatch (MW) \\ \midrule
+                A & 140 \\
+                B & 285 \\
+                C & 0 \\
+                D & 0.17
+            \end{tabular}
+        \end{center}
+
+        so gen D is the marginal. 
+
+        And in fact, we have 
+        \begin{center}
+            \begin{tabular}{c|c}
+                bus & LMP (\$/MVA-hr) \\ \midrule
+                1 & 9.156 \\
+                2 & 9.801 \\
+                3 & 10.000
+            \end{tabular}
+        \end{center}
+        since gen A and gen B can provide power on site without paying gen D's higher costs and line losses.
+
+
+
+    \color{black}
+
+
+    \item The maximum power constraint of a branch can be established using the rateA column in the branch declarations. Set the branch 1 - 2 and 2 - 3 limits to 100 MW and the branch 1 - 3 limit to 250 MW. Explain the LMPs (that is, what is the marginal generator with respect to each load?). Which constraints are binding?
+    
+    \color{darkblue}
+        \begin{lstlisting}[style=Matlab-editor, basicstyle=\ttfamily\tiny, numbers=none]
+            %	fbus	tbus	r	x	b	rateA	rateB	rateC	ratio	angle	status	angmin	angmax
+            mpc.branch = [
+                1   2   r*x1    x1	0   120	250	250	0	0	1	-360	360;
+                1   3   r*x2    x2	0   250	250	250	0	0	1	-360	360;
+                2   3   r*x3    x3	0   130	250	250	0	0	1	-360	360;
+            ];
+        \end{lstlisting}
+
+        Now 
+        \begin{center}
+            \begin{tabular}{c|c|c}
+                bus & dispatch (MW) & LMP (\$/MVA-hr) \\ \midrule
+                1 & 292.84 & 7.500 \\
+                2 & 40.34  & 14.000 \\
+                3 & 85.00  & 12.206
+            \end{tabular}
+        \end{center}
+
+            We have fully allocated generators B and D while A and C are marginal. The constraint on branch 1-2 is binding since we are delivering 100 MW on that branch. 
+
+            If we request 1 MW at bus 1, then gen A can provide it at \$7.50/MWh. If we request 1 MW at bus 2, then gen C can provide at \$14/MWh. Bus 2 cannot be satisfied by gen A or gen B because of the binding constraint on branch 1-2. Bus 3 will receive power from generators A, B, C leading to a linear combination LMP. 
+    \color{black}
+
+    \end{enumerate}
+\pagebreak 
+
+\tbf{4. LMPs do not track line capacity limits directly. } This result is somewhat counter-intuitive. It corresponds to the fact that allowing more flow on a line does not affect the LMP at the destination unless and until that flow is carrying power from the marginal generator.
+\begin{enumerate}[a.]
+    \item Increase the branch 2 - 3 capacity to 130 MW and the branch 1 - 2 capacity to 120 MW. Show that the producers' cost of dispatch has decreased (and by how much?) but the consumers' cost of supply has not changed.
+    
+    \color{darkblue}
+
+        \begin{lstlisting}[style=Matlab-editor, basicstyle=\ttfamily\tiny, numbers=none]
+            %	fbus	tbus	r	x	b	rateA	rateB	rateC	ratio	angle	status	angmin	angmax
+            mpc.branch = [
+                1   2   r*x1    x1	0   120	250	250	0	0	1	-360	360;
+                1   3   r*x2    x2	0   250	250	250	0	0	1	-360	360;
+                2   3   r*x3    x3	0   130	250	250	0	0	1	-360	360;
+            ];
+        \end{lstlisting}
+
+          \begin{center}
+            \begin{tabular}{c|c|c|c|c}
+                bus & dispatch (MW) & LMP (\$/MVA-hr) & Producer cost (\$/hr) & Consumer cost (\$/hr)\\ \midrule
+                1 &  326.18 & 7.500 & 326.18 * 7.5 = 2446.35 & 50 * 7.5 = 375\\
+                2 & 7.47    & 14.000 & 7.47 * 14 = 104.58 & 60 * 14 = 840\\
+                3 & 85   & 12.212 & 85 * 12.212 = 1037.98 & 300 * 12.212 = 3663.6
+            \end{tabular}
+        \end{center}
+
+        Before increasing the branch capacities, the total cost of dispatch for the producer was 3171.36 \$/hr. After increasing the branch capacities, the total cost of dispatch is 2973.39 \$/hr -- a decrease of 197.9700 \$/hr.
+
+        However, the LMPs at the three buses are unchanged, so the consumers' cost of supply remains the same.
+    \color{black}
+
+    \item Now increase the branch 1 - 2 capacity to 130 MW. Show that the marginal generator has changed and find the effects on the producers' and consumers' costs.
+    
+    \color{darkblue}
+
+        \begin{lstlisting}[style=Matlab-editor, basicstyle=\ttfamily\tiny, numbers=none]
+            %	fbus	tbus	r	x	b	rateA	rateB	rateC	ratio	angle	status	angmin	angmax
+            mpc.branch = [
+                1   2   r*x1    x1	0   130	250	250	0	0	1	-360	360;
+                1   3   r*x2    x2	0   250	250	250	0	0	1	-360	360;
+                2   3   r*x3    x3	0   130	250	250	0	0	1	-360	360;
+            ];
+        \end{lstlisting}
+
+        Increasing the branch 1-2 capacity changes the total dispatch cost to 2902.52 \$/hr (a further decrease of 70.87 \$/hr) and changes the marginal generators to A and D. 
+
+        \begin{center}
+            \begin{tabular}{c|c|c}
+                bus & dispatch (MW) & LMP (\$/MVA-hr) \\ \midrule
+                1 &  345.31 & 7.500\\
+                2 & 0.00    & 10.788\\
+                3 & 74.02   & 10.000
+            \end{tabular}
+        \end{center}
+
+        This also means 
+
+        \begin{center}
+            \begin{tabular}{c|ll|ll}
+                Bus & Producer cost (\$/hr) & Producer cost $\Delta$ (\$/hr) & Consumer cost (\$/hr) & Consumer cost $\Delta$ (\$/hr)\\ \midrule
+                1 & 345.31 * 7.5 = 2589.83 & 2589.83 - 2446.35 = 143.48 & 50 * 7.5 = 375 & 375 - 375 = 0\\
+                2 & 0 * 10.788 = 0 & 0 - 104.58 = -104.58 & 60 * 10.788 = 647.28 & 647.28 - 840 = -192.72\\
+                3 & 74.02 * 10 = 740.2 & 740.2 - 1037.98 = -297.78 & 300 * 10 = 3000 & 3000 - 3663.6 = -663.6\\
+            \end{tabular}
+        \end{center}
+
+        which makes sense because 
+        \begin{itemize}
+            \item At bus 1, the LMP and load is unchanged but the dispatch increased: higher producer cost and unchanged consumer cost.
+            \item At bus 2 and 3, the LMP and dispatch decreased and the load is unchanged: lower producer and consumer costs.
+        \end{itemize}
+        
+    \color{black}
+
+\end{enumerate}
+
+\pagebreak 
+
+\tbf{5. LMPs can be less than any of the marginal generator costs.} This result is more than a bit counter-intuitive --- doesn't the power have to come from one of the generators, and therefore have the marginal cost of that generator? Set the branch 1 - 2 capacity to 130 MW and the branch 2 - 3 capacity to 65 MW. To make this effect more dramatic, reduce the line resistances to 0.06 times the reactances. Find the LMP at bus 2 and explain how it can be less than any of the generator costs.
+
+
+\color{darkblue}
+    \begin{lstlisting}[style=Matlab-editor, basicstyle=\ttfamily\tiny, numbers=none]
+            %% branch data
+            x1 = 0.2;
+            x2 = 0.2;
+            x3 = 0.1;
+            r = 0.06;
+        
+            %	fbus	tbus	r	x	b	rateA	rateB	rateC	ratio	angle	status	angmin	angmax
+            mpc.branch = [
+                1   2   r*x1    x1	0   130	250	250	0	0	1	-360	360;
+                1   3   r*x2    x2	0   250	250	250	0	0	1	-360	360;
+                2   3   r*x3    x3	0   65	250	250	0	0	1	-360	360;
+            ];
+        \end{lstlisting}
+
+    \begin{center}
+        \begin{tabular}{c|c|c}
+            bus & dispatch (MW) & LMP (\$/MVA-hr) \\ \midrule
+            1  & 336.51 & 7.500\\
+            2  &   0.00 & \tbf{5.533}\\
+            3  &  78.05 & 10.00
+        \end{tabular}
+    \end{center}
+
+    Now the constraints on lines 1-2 and 2-3 are both binding while gen A and gen D are marginal. If we request 1 MW additional at bus 2, we find that we dispatch 2 MW additional at bus 1 and 1 MW less at bus 3, so the cost reflects the fact that we are dispatching less from gen D. 
+   
+\color{black}
+
+\pagebreak 
+
+\tbf{6. Manipulating locational monopolies.} Suppose that gen 3 is a co-gen plant that has to run and needs to underbid the LMP by bidding below its marginal cost, such as \$3/MWh instead of \$14/MWh. At the same time, gen 4 has noticed that the constraint on branch 2 - 3 is binding and so it raises its bid to exploit its position, for example, doubling it to \$20/MWh.
+
+\begin{enumerate}[a.]
+    \item Show that the LMP at bus 2 goes negative (consumers are paid to accept power) and gen D profit increases.
+    
+    \color{darkblue}
+    \begin{center}
+
+        \begin{lstlisting}[style=Matlab-editor, basicstyle=\ttfamily\tiny, numbers=none]
+            %% generator cost data
+            % 1 startup shutdown n x1 y1 ... xn yn
+            % 2 startup shutdown n c(n-1) ... c0
+            mpc.gencost = [
+                2 0 0 2 7.5 0;
+                2 0 0 2 6 0;
+                2 0 0 2 3 0;
+                2 0 0 2 20 0;
+            ];
+        \end{lstlisting}
+        \begin{tabular}{c|c|c}
+           Bus & Dispatch (MW) & LMP (\$/MVA-hr) \\ \midrule
+            1 &  336.52 & 7.500 \\
+            2 & 0.00  & -2.022  \\
+            3 & 78.05 & 20.000  
+        \end{tabular}
+    \end{center}    
+    so generator D makes $78.05 \cdot 20 = 1561$ \$/hr in profit, which is an increase of $78.05 \cdot (20 - 10) = 780.5$ \$/hr compared to the previous case.
+
+    \color{black}
+
+    \item Is there any bid from gen D that would price it out of this market? Explain.
+
+    \color{darkblue}
+        No. Even at \$10000, gen D dispatch remains the same since it is the only generator that can provide the power to bus 3 given the binding constraints on lines 1-2 and 2-3. Even though gen A has capacity at \$7.5/MWh, it cannot provide power to bus 3 without violating the line constraints. So gen D can bid arbitrarily high and still be dispatched, leading to unbounded profits.
+    \color{black}
+
+\end{enumerate}
+
+\end{document}
